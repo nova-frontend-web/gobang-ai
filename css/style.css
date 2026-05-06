@@ -1,0 +1,208 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;
+}
+
+.page {
+    display: none;
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+.page.active {
+    display: block;
+}
+
+/* 首页样式 */
+#home-page h1 {
+    text-align: center;
+    font-size: 36px;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+.difficulty-select {
+    margin-bottom: 30px;
+}
+
+.difficulty-select h3 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #666;
+}
+
+.diff-btn {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.diff-btn.easy { background: #e3f2fd; color: #1976d2; }
+.diff-btn.medium { background: #fff3e0; color: #f57c00; }
+.diff-btn.hard { background: #ffebee; color: #d32f2f; }
+
+.diff-btn:hover, .diff-btn.active {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.diff-btn.active {
+    font-weight: bold;
+    border: 2px solid currentColor;
+}
+
+.stats {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 15px;
+    background: #f5f5f5;
+    border-radius: 12px;
+    font-size: 16px;
+    color: #666;
+}
+
+/* 游戏页样式 */
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.turn-info {
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+}
+
+.game-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.timer {
+    font-size: 14px;
+    color: #666;
+    font-family: monospace;
+}
+
+.board-container {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+#board {
+    background: #deb887;
+    border: 2px solid #8b4513;
+    border-radius: 8px;
+    cursor: pointer;
+    max-width: 100%;
+    height: auto;
+}
+
+/* 结算页样式 */
+.result-card {
+    text-align: center;
+}
+
+.result-card h2 {
+    font-size: 32px;
+    margin-bottom: 30px;
+    color: #4caf50;
+}
+
+.result-info {
+    background: #f5f5f5;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 30px;
+}
+
+.result-info p {
+    margin: 10px 0;
+    font-size: 16px;
+    color: #666;
+}
+
+.result-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+/* 通用按钮样式 */
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn.primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    font-weight: bold;
+}
+
+.btn.secondary {
+    background: #f0f0f0;
+    color: #333;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* 移动端适配 */
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+    .page {
+        padding: 20px;
+    }
+    #home-page h1 {
+        font-size: 28px;
+    }
+    .game-header {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+}

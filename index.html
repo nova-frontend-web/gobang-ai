@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI对战五子棋</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 首页 -->
+        <div id="home-page" class="page active">
+            <h1>🎮 AI五子棋</h1>
+            <div class="difficulty-select">
+                <h3>选择难度：</h3>
+                <button class="diff-btn easy" data-diff="1">🔹 简单</button>
+                <button class="diff-btn medium" data-diff="2">🟡 中等</button>
+                <button class="diff-btn hard" data-diff="3">🔴 困难</button>
+            </div>
+            <div class="stats">
+                <p>最近战绩：<span id="win-count">0</span>胜 <span id="lose-count">0</span>负</p>
+            </div>
+            <button id="start-btn" class="btn primary">开始游戏</button>
+        </div>
+
+        <!-- 游戏页 -->
+        <div id="game-page" class="page">
+            <div class="game-header">
+                <div class="turn-info">
+                    <span id="turn-tip">⏳ 你的回合（黑棋）</span>
+                </div>
+                <div class="game-actions">
+                    <button id="undo-btn" class="btn secondary">悔棋</button>
+                    <button id="restart-btn" class="btn secondary">重开</button>
+                </div>
+                <div class="timer">
+                    <span>耗时：<span id="time">00:00</span></span>
+                </div>
+            </div>
+            <div class="board-container">
+                <canvas id="board" width="420" height="420"></canvas>
+            </div>
+        </div>
+
+        <!-- 结算页 -->
+        <div id="result-page" class="page">
+            <div class="result-card">
+                <h2 id="result-title">🎉 你赢了！</h2>
+                <div class="result-info">
+                    <p>本局耗时：<span id="result-time">00:00</span></p>
+                    <p>总落子数：<span id="result-steps">0</span></p>
+                    <p>AI难度：<span id="result-diff">中等</span></p>
+                </div>
+                <div class="result-actions">
+                    <button id="play-again-btn" class="btn primary">再来一局</button>
+                    <button id="back-home-btn" class="btn secondary">返回首页</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="src/render.js"></script>
+    <script type="module" src="src/game.js"></script>
+    <script type="module" src="src/ai.js"></script>
+    <script type="module" src="src/storage.js"></script>
+    <script type="module" src="src/interaction.js"></script>
+</body>
+</html>
